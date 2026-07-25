@@ -1,0 +1,5 @@
+- [x] Upgrade Gradle Wrapper to 7.5
+- [x] Update root `build.gradle` (AGP 7.4.2, google-services 4.3.15, mavenCentral)
+- [x] Update app `build.gradle` (namespace, removed `useProguard`)
+- [x] Run Gradle Sync (Success)
+- [ ] Verify Build (Failing due to dependency resolution issues with legacy libraries)

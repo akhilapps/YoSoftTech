@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:showIn="navigation_view">
+
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/about_yosofttech"
+            android:title="About YoSoftTech" />
+        <!--<item
+            android:id="@+id/products"
+            android:title="Products" />
+        <item
+            android:id="@+id/career"
+            android:title="Career with us" />
+-->
+    </group>
+
+    <item android:title="Communicate">
+        <menu>
+            <!--<item
+                android:id="@+id/rate_us"
+                android:title="Rate Us" />-->
+            <item
+                android:id="@+id/nav_share"
+                android:title="Share app"
+                android:icon="@drawable/ic_share_black_24dp" />
+
+            <item
+                android:id="@+id/nav_update"
+                android:title="Update app"
+                android:icon="@drawable/ic_autorenew_black_24dp" />
+
+            <item
+                android:id="@+id/nav_more"
+                android:title="More apps"
+                android:icon="@drawable/ic_apps_black_24dp" />
+
+            <item
+                android:id="@+id/nav_contact"
+                android:title="Customer Care"
+                android:icon="@drawable/ic_contact_phone_black_24dp"/>
+            <item
+                android:icon="@drawable/ic_assignment_black_24dp"
+                android:id="@+id/terms"
+                android:title="Terms and Conditions" />
+            <item
+                android:id="@+id/privacy"
+                android:icon="@drawable/ic_phonelink_lock_black_24dp"
+                android:title="Privacy Policy" />
+
+          <!--  <item
+                android:id="@+id/logout"
+                android:icon="@drawable/ic_logout_white_24dp"
+                android:title="Logout" />
+-->
+            <!-- <item
+                 android:id="@+id/privacy0"
+                 android:title="" />
+             <item
+                 android:id="@+id/privacy1"
+                 android:title="" />
+             <item
+                 android:id="@+id/privacy2"
+                 android:title="" />
+             <item
+                 android:id="@+id/privacy3"
+                 android:title="" />-->
+        </menu>
+    </item>
+
+</menu>

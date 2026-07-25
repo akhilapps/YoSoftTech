@@ -1,0 +1,115 @@
+{
+  "project_info": {
+    "project_number": "261433987533",
+    "firebase_url": "https://yosofttech-498c0.firebaseio.com",
+    "project_id": "yosofttech-498c0",
+    "storage_bucket": "yosofttech-498c0.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:261433987533:android:62acd321f3f646e8c7f484",
+        "android_client_info": {
+          "package_name": "com.yosofttech.backoffice"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "261433987533-2s02mk0a9pkd6k3b4s5u57aiucs2nse4.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDq9VAKLS7kYKUAeURpwVp_CesL9DXPLr8"
+        },
+        {
+          "current_key": "AIzaSyDG2cZ2HfE1GvgBgPN8WOWpjpJDVCY8sG0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "261433987533-2s02mk0a9pkd6k3b4s5u57aiucs2nse4.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:261433987533:android:035b821d4ca98c8cc7f484",
+        "android_client_info": {
+          "package_name": "com.yosofttech.employee"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "261433987533-2s02mk0a9pkd6k3b4s5u57aiucs2nse4.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDq9VAKLS7kYKUAeURpwVp_CesL9DXPLr8"
+        },
+        {
+          "current_key": "AIzaSyDG2cZ2HfE1GvgBgPN8WOWpjpJDVCY8sG0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "261433987533-2s02mk0a9pkd6k3b4s5u57aiucs2nse4.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:261433987533:android:6f7a8564ce3aa552c7f484",
+        "android_client_info": {
+          "package_name": "com.yosofttech.yosofttech"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "261433987533-q8ofcl9ibk35iij2nuvdv6p1ep05gl6h.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.yosofttech.yosofttech",
+            "certificate_hash": "e8dfc602757b9e07bccb1cb055d49e4b50c1f418"
+          }
+        },
+        {
+          "client_id": "261433987533-2s02mk0a9pkd6k3b4s5u57aiucs2nse4.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDq9VAKLS7kYKUAeURpwVp_CesL9DXPLr8"
+        },
+        {
+          "current_key": "AIzaSyDG2cZ2HfE1GvgBgPN8WOWpjpJDVCY8sG0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "261433987533-2s02mk0a9pkd6k3b4s5u57aiucs2nse4.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

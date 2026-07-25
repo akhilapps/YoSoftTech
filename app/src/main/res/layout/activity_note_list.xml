@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:ads="http://schemas.android.com/apk/res-auto"
+    android:background="@color/com_facebook_blue"
+    >
+
+    <!--<android.support.design.widget.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:theme="@style/AppTheme.AppBarOverlay">
+
+        <android.support.v7.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="?attr/colorPrimary"
+            app:popupTheme="@style/AppTheme.PopupOverlay"/>
+
+    </android.support.design.widget.AppBarLayout>-->
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:layout_collapseMode="pin"
+        android:textColor="@android:color/black"
+        app:popupTheme="@style/ThemeOverlay.AppCompat.Light"
+        app:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+        android:background="@color/toolbar_background" />
+
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:fadeScrollbars="true"
+        android:layout_marginTop="55dp">
+    <TableLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="70dp">
+
+    <TableRow
+        android:background="@color/bg_main"
+        android:padding="8dp"
+        android:layout_width="wrap_content">
+
+        <Button
+            android:id="@+id/pref1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="10dp"
+            android:layout_weight="1"
+            android:text="preference 1"
+            android:textColor="@android:color/black" />
+        <Button
+            android:id="@+id/pref2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textSize="10dp"
+            android:text="preference 2"
+            android:textColor="@android:color/black" />
+
+        <Button
+            android:id="@+id/all"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="National"
+            android:textColor="@android:color/black" />
+        <Button
+            android:id="@+id/mh"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Maharastra"
+            android:textColor="@android:color/black" />
+        <Button
+            android:id="@+id/mp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Madhya Pradesh"
+            android:textColor="@android:color/black" />
+        <Button
+            android:id="@+id/up"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Uttar Pradesh"
+            android:textColor="@android:color/black" />
+        <Button
+            android:id="@+id/wb"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="West Bengal"
+            android:textColor="@android:color/black" />
+        <Button
+            android:id="@+id/tn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Tamil Nadu"
+            android:textColor="@android:color/black" />
+        <Button
+            android:id="@+id/rj"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Rajasthan"
+            android:textColor="@android:color/black" />
+        <Button
+            android:id="@+id/ka"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Karnataka"
+            android:textColor="@android:color/black" />
+        <Button
+            android:id="@+id/gj"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Gujarat"
+            android:textColor="@android:color/black" />
+        <Button
+            android:id="@+id/ap"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Andhra Pradesh"
+            android:textColor="@android:color/black" />
+        <Button
+            android:id="@+id/or"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Odisha"
+            android:textColor="@android:color/black" />
+        <Button
+            android:id="@+id/tg"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Telangana"
+            android:textColor="@android:color/black" />
+        <Button
+            android:id="@+id/kl"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Kerala"
+            android:textColor="@android:color/black" />
+        <Button
+            android:id="@+id/jh"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Jharkhand"
+            android:textColor="@android:color/black" />
+        <Button
+            android:id="@+id/as"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Assam"
+            android:textColor="@android:color/black" />
+        <Button
+            android:id="@+id/pb"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Punjab"
+            android:textColor="@android:color/black" />
+        <Button
+            android:id="@+id/cg"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Chhattisgarh"
+            android:textColor="@android:color/black" />
+        <Button
+            android:id="@+id/hr"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Haryana"
+            android:textColor="@android:color/black" />
+        <Button
+            android:id="@+id/dl"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Delhi"
+            android:textColor="@android:color/black" />
+        <Button
+            android:id="@+id/jk"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Jammu and Kashmir"
+            android:textColor="@android:color/black" />
+        <Button
+            android:id="@+id/uk"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Uttarakhand"
+            android:textColor="@android:color/black" />
+        <Button
+            android:id="@+id/hp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Himachal Pradesh"
+            android:textColor="@android:color/black" />
+
+        <Button
+            android:id="@+id/tr"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Tripura"
+            android:textColor="@android:color/black" />
+        <Button
+            android:id="@+id/ml"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Meghalaya"
+            android:textColor="@android:color/black" />
+        <Button
+            android:id="@+id/mn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Manipur"
+            android:textColor="@android:color/black" />
+        <Button
+            android:id="@+id/nl"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Nagaland"
+            android:textColor="@android:color/black" />
+        <Button
+            android:id="@+id/ga"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Goa"
+            android:textColor="@android:color/black" />
+
+        <Button
+            android:id="@+id/ar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Arunachal Pradesh"
+            android:textColor="@android:color/black" />
+        <Button
+            android:id="@+id/py"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Puducherry"
+            android:textColor="@android:color/black" />
+        <Button
+            android:id="@+id/mz"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Mizoram"
+            android:textColor="@android:color/black" />
+        <Button
+            android:id="@+id/ch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Chandigarh"
+            android:textColor="@android:color/black" />
+        <Button
+            android:id="@+id/sk"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Sikkim"
+            android:textColor="@android:color/black" />
+        <Button
+            android:id="@+id/an"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="A.and N.Islands"
+            android:textColor="@android:color/black" />
+        <Button
+            android:id="@+id/dh"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="D.and N.Haveli"
+            android:textColor="@android:color/black" />
+        <Button
+            android:id="@+id/dd"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Daman and Diu"
+            android:textColor="@android:color/black" />
+        <Button
+            android:id="@+id/ld"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Lakshadweep"
+            android:textColor="@android:color/black" />
+
+        <Button
+            android:id="@+id/lk"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Ladakh"
+            android:textColor="@android:color/black" />
+
+    </TableRow>
+    </TableLayout>
+    </HorizontalScrollView>
+
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:id="@+id/message123"
+            android:layout_width="350dp"
+            android:layout_height="wrap_content"
+            android:textSize="5dp"
+            android:textStyle="italic"
+            android:text="No of Record found : 0"
+            android:gravity="center"
+            android:layout_marginTop="55dp"
+            android:textColor="@android:color/holo_orange_light"/>
+    </com.google.android.material.textfield.TextInputLayout>
+
+
+    <include  android:id="@+id/toolbar1"
+        layout="@layout/content_note_list"
+        android:layout_marginTop="110dp"
+        android:layout_height="match_parent"
+        android:layout_width="match_parent"/>
+
+
+
+
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

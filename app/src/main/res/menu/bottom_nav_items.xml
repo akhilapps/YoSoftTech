@@ -1,0 +1,33 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/about"
+        android:title="About"
+        android:icon="@mipmap/yosofttech"
+        />
+    <item
+        android:id="@+id/symptoms"
+        android:title="Chat"
+        android:enabled="true"
+        android:icon="@mipmap/whatsapp"
+        />
+
+    <item
+        android:id="@+id/precautions"
+        android:title="mail"
+        android:icon="@mipmap/mail"
+        />
+
+    <item
+        android:id="@+id/call"
+        android:title="Call"
+        android:icon="@mipmap/phone"
+        />
+
+    <item
+        android:id="@+id/myth"
+        android:title="Google"
+        android:icon="@mipmap/search"
+        />
+
+
+</menu>

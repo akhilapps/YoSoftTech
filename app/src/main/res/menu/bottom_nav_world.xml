@@ -1,0 +1,18 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/country_wise"
+        android:title="Country wise"
+        android:icon="@mipmap/group"
+        />
+    <item
+        android:id="@+id/hospital_list"
+        android:title="List of Hospitals"
+        android:icon="@mipmap/hospital"
+        />
+    <item
+        android:id="@+id/news"
+        android:title="News"
+        android:icon="@mipmap/news"
+         />
+
+</menu>

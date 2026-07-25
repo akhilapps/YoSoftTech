@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+
+    <item
+        android:id="@+id/navigation_customer"
+        android:icon="@drawable/ic_baseline_login_24"
+        android:title="Customer Login"/>
+    <item
+        android:id="@+id/navigation_emp"
+        android:icon="@drawable/ic_baseline_login_24"
+        android:title="Employee Login"/>
+
+
+
+<!--
+    <item
+        android:id="@+id/navigation_catalogue"
+        android:icon="@drawable/ic_style_black_24dp"
+        android:title="Facebook"/>
+
+    <item
+        android:id="@+id/navigation_youTube"
+        android:icon="@drawable/ic_style_black_24dp"
+        android:title="YouTube"/>-->
+
+</menu>

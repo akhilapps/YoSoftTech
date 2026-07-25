@@ -1,0 +1,322 @@
+package com.yosofttech.yosofttech.link;
+
+/**
+ * Created by AKHILESHAkhil on 08-12-2017.
+ */
+
+import android.Manifest;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.graphics.Bitmap;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.provider.MediaStore;
+import androidx.appcompat.widget.Toolbar;
+import android.text.TextUtils;
+import android.util.Log;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.ProgressBar;
+import android.widget.Spinner;
+import android.widget.Toast;
+
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
+import com.google.firebase.storage.FirebaseStorage;
+import com.google.firebase.storage.StorageReference;
+import com.yosofttech.yosofttech.R;
+import com.yosofttech.yosofttech.app.BaseActivity;
+import com.yosofttech.yosofttech.app.Constants;
+import com.yosofttech.yosofttech.common.Confirm;
+import com.yosofttech.yosofttech.dao.NewsDao;
+import com.yosofttech.yosofttech.model.News;
+import com.yosofttech.yosofttech.model.ServiceType;
+import com.yosofttech.yosofttech.model.State;
+import com.yosofttech.yosofttech.model.TeamPlayer;
+
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+
+
+public class AddLinkActivity extends BaseActivity implements AdapterView.OnItemSelectedListener,View.OnClickListener {
+
+    private EditText inputTitle,inputDesc,inputUrl;
+    private ProgressBar progressBar;
+    private FirebaseAuth auth;
+    private static final String TAG = AddLinkActivity.class.getSimpleName();
+    private String serviceName,serviceId;
+    private Button buttonChoose,add_button;
+    private ImageView imageView;
+    private static final int PICK_IMAGE_REQUEST = 234;
+    //uri to store file
+    private Uri filePath;
+    boolean flag;
+    Spinner spinner;
+    private final int requestCode = 20;
+    //firebase objects
+    private StorageReference storageReference;
+    private DatabaseReference mDatabase;
+    List<String> stateNameList = new ArrayList<>();
+    List<TeamPlayer> teamPlayers = new ArrayList<>();
+    List<State> states = new ArrayList<>();
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_add_link);
+        Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
+
+        setSupportActionBar(toolbar);
+
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        getSupportActionBar().setTitle("Add New Link");
+
+        auth = FirebaseAuth.getInstance();
+
+
+        buttonChoose = (Button) findViewById(R.id.buttonChoose);
+        buttonChoose.setOnClickListener(this);
+
+        imageView = (ImageView) findViewById(R.id.imageView);
+
+         inputTitle = (EditText) findViewById(R.id.name);
+         inputDesc = (EditText) findViewById(R.id.description);
+         inputUrl = (EditText) findViewById(R.id.url);
+        add_button = (Button) findViewById(R.id.add_button);
+        progressBar = (ProgressBar) findViewById(R.id.progressBar);
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, 100);
+        }
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && checkSelfPermission(Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{Manifest.permission.READ_EXTERNAL_STORAGE}, 1);
+        }
+
+
+        storageReference = FirebaseStorage.getInstance().getReference();
+
+        mDatabase = FirebaseDatabase.getInstance().getReference(Constants.DATABASE_PATH_INDIA_NEWS_PAPER);
+
+        add_button.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+
+
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+                    requestPermissions(new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, 100);
+                }
+
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && checkSelfPermission(Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+                    requestPermissions(new String[]{Manifest.permission.READ_EXTERNAL_STORAGE}, 1);
+                }
+
+                final String name = inputTitle.getText().toString().trim();
+                final String desc = inputDesc.getText().toString().trim();
+                final String url = inputUrl.getText().toString().trim();
+
+
+                if (TextUtils.isEmpty(name)) {
+                    Toast.makeText(getApplicationContext(), "Enter News Title!", Toast.LENGTH_SHORT).show();
+                    inputTitle.setError("Enter News Title!");
+                    inputTitle.requestFocus(name.length());
+                    return;
+                }
+
+                if (name.length()>70) {
+                    Toast.makeText(getApplicationContext(), "News Title should not more then 50 Char!", Toast.LENGTH_SHORT).show();
+                    inputTitle.setError("News Title should not more then 70 Char!");
+                    inputTitle.requestFocus(name.length());
+                    return;
+                }
+
+                if (TextUtils.isEmpty(desc)) {
+                    Toast.makeText(getApplicationContext(), "Enter News Description .!", Toast.LENGTH_SHORT).show();
+                    inputDesc.setError("Enter News Description .!");
+                    inputDesc.requestFocus(desc.length());
+                    return;
+                }
+
+                if (TextUtils.isEmpty(url)) {
+                    Toast.makeText(getApplicationContext(), "Enter URL.!", Toast.LENGTH_SHORT).show();
+                    inputDesc.setError("Enter URL.!");
+                    inputDesc.requestFocus(desc.length());
+                    return;
+                }
+                News news = new News();
+                news.setName(name);
+                news.setDesc(desc);
+                news.setUrl(url);
+                news.setNewsType("");
+                news.setCreatedDate(getCurrentDate()+" || "+ getCurrentTime() );
+                news.setCreatedBy(auth.getCurrentUser().getEmail());
+                news.setStatus(Constants.STATUS_APPROVED);
+                news.setStateId("");
+                news.setStateName("");
+
+                NewsDao newsDao = new NewsDao();
+                boolean success = newsDao.addNewLink(news,filePath);
+                if (success) {
+                    Intent intent = new Intent(AddLinkActivity.this, Confirm.class);
+                    intent.putExtra("Message", "News Link Added Successfully.");
+                    intent.putExtra("action", "link");
+                    startActivity(intent);
+                    finish();
+                }
+
+            }
+        });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        progressBar.setVisibility(View.GONE);
+    }
+
+    @Override
+    public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+        String selectedItem = parent.getItemAtPosition(position).toString();
+        switch (selectedItem) {
+            case "Select one State":
+                break;
+            case "Samsung":
+                //Toast.makeText(getApplicationContext(), selectedItem + " in Korean means 3 Stars!", Toast.LENGTH_SHORT).show();
+                break;
+        }
+    }
+
+
+    @Override
+    public void onNothingSelected(AdapterView<?> parent) {
+
+    }
+
+
+    private void showFileChooser() {
+        Intent intent = new Intent();
+        intent.setType("image/*");
+        intent.setAction(Intent.ACTION_GET_CONTENT);
+        startActivityForResult(Intent.createChooser(intent, "Select Picture"), PICK_IMAGE_REQUEST);
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == PICK_IMAGE_REQUEST && resultCode == RESULT_OK && data != null && data.getData() != null) {
+            filePath = data.getData();
+            Log.i("filePath", filePath.toString());
+            try {
+                if (filePath != null) {
+                    Bitmap bitmap = MediaStore.Images.Media.getBitmap(getContentResolver(), filePath);
+                    imageView.setImageBitmap(bitmap);
+                } else {
+                    Bitmap bitmap = (Bitmap) data.getExtras().get("data");
+                    imageView.setImageBitmap(bitmap);
+                }
+
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        } else {
+            if (data!=null) {
+                Bitmap bitmap = (Bitmap) data.getExtras().get("data");
+                imageView.setImageBitmap(bitmap);
+            }
+        }
+    }
+
+    /*public String getFileExtension(Uri uri) {
+        ContentResolver cR = getContentResolver();
+        MimeTypeMap mime = MimeTypeMap.getSingleton();
+        return mime.getExtensionFromMimeType(cR.getType(uri));
+    }*/
+
+    public String getFileExtension(Uri uri) {
+        return uri.toString().substring(uri.toString().lastIndexOf("."));
+    }
+
+    @Override
+    public void onClick(View view) {
+        if (view == buttonChoose) {
+            showFileChooser();
+        }
+
+    }
+
+
+    @Override
+    public boolean onSupportNavigateUp() {
+        onBackPressed();
+        return true;
+    }
+
+    private static List<String> get() {
+        //List<ServiceType> notes
+        final List<String> notes = new ArrayList<>();
+        notes.add("Select Food Type");
+        FirebaseDatabase database = FirebaseDatabase.getInstance();
+        DatabaseReference myRef = FirebaseDatabase.getInstance().getReference("SERVICE_TYPE");
+        myRef.addValueEventListener(new ValueEventListener() {
+            @Override
+            public void onDataChange(DataSnapshot dataSnapshot) {
+                // This method is called once with the initial value and again
+                // whenever data at this location is updated.
+                Log.i("dataSnapshot", dataSnapshot.toString());
+                for (DataSnapshot dataSnapshot1 : dataSnapshot.getChildren()) {
+                    Log.i("dataSnapshot1", dataSnapshot1.toString());
+                    ServiceType value = dataSnapshot1.getValue(ServiceType.class);
+                    notes.add(value.getServiceTypeName());
+                }
+            }
+
+            @Override
+            public void onCancelled(DatabaseError error) {
+                // Failed to read value
+                Log.e("dd", "Failed to read user", error.toException());
+            }
+        });
+        return notes;
+    }
+    private List<State> getAllState() {
+        FirebaseDatabase database = FirebaseDatabase.getInstance();
+        DatabaseReference myRef = FirebaseDatabase.getInstance().getReference(Constants.STORAGE_PATH_INDIA_STATE);
+        myRef.addValueEventListener(new ValueEventListener() {
+            @Override
+            public void onDataChange(DataSnapshot dataSnapshot) {
+                // This method is called once with the initial value and again
+                // whenever data at this location is updated.
+                Log.i("dataSnapshot", dataSnapshot.toString());
+                for (DataSnapshot dataSnapshot1 : dataSnapshot.getChildren()) {
+                    Log.i("dataSnapshot1", dataSnapshot1.toString());
+                    State value = dataSnapshot1.getValue(State.class);
+                    //notes.add(value.getName());
+                    states.add(value);
+                    stateNameList.add(value.getName());
+                }
+                //productList.add(notes.get(0).getName());
+                stateNameList.add("All India");
+                stateNameList.add("World");
+            }
+
+            @Override
+            public void onCancelled(DatabaseError error) {
+                // Failed to read value
+                Log.e("dd", "Failed to read user", error.toException());
+            }
+        });
+        return states;
+    }
+
+
+}

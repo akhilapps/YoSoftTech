@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:appcompat="http://schemas.android.com/tools">
+    <item
+        android:id="@+id/action_sync"
+        android:orderInCategory="100"
+        android:title="sync"
+        android:visible="false"
+        app:showAsAction="always"
+        android:icon="@mipmap/refer"
+        appcompat:ignore="AppCompatResource">
+    </item>
+    <item
+        android:id="@+id/action_my_catalogue"
+        android:orderInCategory="101"
+        android:title="My Catalogues"
+        android:visible="false"
+        android:icon="@mipmap/refer"
+        app:showAsAction="always"
+        appcompat:ignore="AppCompatResource">
+    </item>
+
+    <item
+        android:id="@+id/action_my_catalogue1"
+        android:orderInCategory="102"
+        android:title="My Catalogues"
+        android:visible="false"
+        android:icon="@mipmap/refer"
+        app:showAsAction="withText"
+        appcompat:ignore="AppCompatResource">
+    </item>
+</menu>

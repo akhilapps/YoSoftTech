@@ -1,0 +1,208 @@
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/com_facebook_blue"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:layout_collapseMode="pin"
+        android:textColor="@android:color/black"
+        app:popupTheme="@style/ThemeOverlay.AppCompat.Light"
+        app:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+        android:background="@color/toolbar_background" />
+
+    <com.toptoche.searchablespinnerlibrary.SearchableSpinner
+        android:id="@+id/spinner_search_team1"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginTop="50dp"
+        android:hint="Select Type"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="61dp"
+        android:layout_below="@+id/spinner_search_team1"
+        android:hint="Select Service"
+        ></LinearLayout>
+
+
+    <TableLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="420dp"
+        android:layout_marginTop="120dp">
+        <TableRow
+            android:background="@color/bg_main"
+            android:padding="8dp">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Total Cases"
+                android:textColor="@android:color/white" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="New Cases"
+                android:textColor="@android:color/white" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="New Deaths"
+                android:textColor="@android:color/white" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Total Deaths"
+                android:textColor="@android:color/white" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Cured"
+                android:textColor="@android:color/white" />
+
+        </TableRow>
+        <!--<TableRow
+            android:background="@color/colorPrimaryDark"
+            android:padding="8dp">
+
+            <TextView
+                android:id="@+id/player1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="0"
+                android:textColor="@android:color/white" />
+            <TextView
+                android:id="@+id/product_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="0"
+                android:textColor="@android:color/white" />
+            <TextView
+                android:id="@+id/run1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="0"
+                android:textColor="@android:color/white" />
+
+
+        </TableRow>
+
+
+        <TableRow
+            android:background="@color/colorPrimaryDark"
+            android:padding="8dp">
+
+            <TextView
+                android:id="@+id/player2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text=""
+                android:textColor="@android:color/white" />
+            <TextView
+                android:id="@+id/product_name1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text=""
+                android:textColor="@android:color/white" />
+            <TextView
+                android:id="@+id/run2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text=""
+                android:textColor="@android:color/white" />
+
+
+        </TableRow>-->
+
+        <TableRow
+            android:background="@color/colorPrimaryDark"
+            android:padding="8dp">
+
+            <EditText
+                android:id="@+id/total_cases"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:hint="new cases"
+                android:inputType="number"
+                android:maxLines="1"
+                android:singleLine="true"
+                android:text="0"
+                android:layout_weight="1"
+                android:textColor="@android:color/white" />
+            <EditText
+                android:id="@+id/new_cases"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:hint="0"
+                android:inputType="number"
+                android:maxLines="1"
+                android:layout_weight="1"
+                android:singleLine="true"
+                android:text="0"
+                android:textColor="@android:color/white" />
+            <EditText
+                android:id="@+id/new_death_cases"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:hint="number"
+                android:inputType="number"
+                android:maxLines="1"
+                android:layout_weight="1"
+                android:singleLine="true"
+                android:text="0"
+                android:textColor="@android:color/white" />
+
+            <EditText
+                android:id="@+id/total_death_cases"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:hint="number"
+                android:inputType="number"
+                android:maxLines="1"
+                android:layout_weight="1"
+                android:singleLine="true"
+                android:text="0"
+                android:textColor="@android:color/white" />
+
+            <EditText
+                android:id="@+id/cured_cases"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:hint="number"
+                android:inputType="number"
+                android:maxLines="1"
+                android:layout_weight="1"
+                android:singleLine="true"
+                android:text="0"
+                android:textColor="@android:color/white" />
+        </TableRow>
+
+        <Button
+            android:id="@+id/updateCount"
+            style="?android:textAppearanceSmall"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Update Count"
+            android:textColor="@android:color/black"
+            android:textStyle="bold" />
+
+    </TableLayout>
+
+</RelativeLayout>

@@ -1,0 +1,85 @@
+<resources>
+    <string name="app_name">Yo! SoftTech</string>
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
+    <!-- https://github.com/SaharshPandey/Messenger -->
+
+
+    <string name="minimum_password">Password too short, enter minimum 6 characters!</string>
+    <string name="auth_failed">Authentication failed, check your email and password or sign up</string>
+
+
+    <!-- Button text -->
+
+
+    <string-array name="navigation_drawer_items_array">
+        <item>Home</item>
+        <item>Add Group Link</item>
+        <item>View Group Link</item>
+        <item>Table</item>
+        <item>Home</item>
+        <item>Add Group Link</item>
+        <item>View Group Link</item>
+        <item>Table</item>
+        <item>View Group Link</item>
+        <item>Table</item>
+        <item>Home</item>
+        <item>Add Group Link</item>
+        <item>View Group Link</item>
+        <item>Table</item>
+        <item>Table</item>
+        <item>View Group Link</item>
+        <item>Table</item>
+        <item>Home</item>
+        <item>Add Group Link</item>
+        <item>View Group Link</item>
+        <item>Table</item>
+    </string-array>
+
+
+    <string name="notice">Notice Board</string>
+
+    <!-- Signature code -->
+
+    <!-- Registration page-->
+
+
+    <!-- My profile tab-->
+
+
+    <!-- TODO: Remove or change this placeholder text -->
+
+
+    <string name="title_fingerprint">One-touch Sign In</string>
+    <string name="desc_fingerprint">Please place your fingertip on the scanner to verify your identity</string>
+    <string name="note">(Fingerprint sign in makes your app login much faster. Your device should have at least one fingerprint registered in device settings)</string>
+    <string name="activity_home_desc">You have successfully logged in with fingerprint authentication</string>
+    <string name="activity_home_note">Close and re-open the app to see the fingerprint auth screen again</string>
+
+
+    <!-- Start Image Chooser-->
+
+
+    <string name="profile_desc">Rowan Sebastian Atkinson CBE is an English actor,  comedian and screenwriter</string>
+    <string name="profile_title">Mr Bean</string>
+    <string name="posts">posts</string>
+    <string name="followers">followers</string>
+    <string name="following">following</string>
+    <string name="lbl_set_profile_photo">Set profile image</string>
+    <string name="lbl_take_camera_picture">Take a picture</string>
+    <string name="lbl_choose_from_gallery">Choose from gallery</string>
+    <string name="toast_image_intent_null">Image picker option is missing!</string>
+
+    <!-- font families -->
+    <string name="font_family_medium">sans-serif-medium</string>
+    <string name="font_family_condensed">sans-serif-condensed</string>
+    <string name="dialog_permission_title">Grant Permissions</string>
+    <string name="dialog_permission_message">This app needs permission to use this feature. You can grant them in app settings.</string>
+
+    <!-- End Image Chooser -->
+
+    <string name="nav_header_desc">Navigation header</string>
+
+    <string name="rs">&#x20b9;</string>
+
+</resources>

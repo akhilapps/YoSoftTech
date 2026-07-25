@@ -1,0 +1,18 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/current_news"
+        android:title="Current News"
+        android:icon="@mipmap/group"
+        />
+    <item
+        android:id="@+id/article"
+        android:title="News Article"
+        android:icon="@mipmap/article"
+        />
+    <item
+        android:id="@+id/news"
+        android:title="News Papers"
+        android:icon="@mipmap/news"
+         />
+
+</menu>

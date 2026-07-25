@@ -1,0 +1,4 @@
+- `[x]` Update `compileSdkVersion` and `targetSdkVersion` to 34 in `app/build.gradle`
+- `[x]` Verify Paytm dependency is `appinvokesdk` (done in previous steps)
+- `[x]` Sync project and verify build
+- `[x]` Fix any compilation errors arising from SDK 34 or Paytm SDK changes

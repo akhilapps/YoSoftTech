@@ -1,0 +1,381 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.yosofttech.yosofttech" xmlns:tools="http://schemas.android.com/tools"
+    tools:node="replace">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.USE_FINGERPRINT" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/logo"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/logo"
+        android:supportsRtl="true"
+        android:largeHeap="true"
+        android:fullBackupContent="true"
+        android:requestLegacyExternalStorage="true"
+        android:theme="@style/AppTheme.NoActionBar"
+        android:name=".app.MyApplication">
+        <meta-data
+            tools:node="replace"
+            android:name="android.support.VERSION"
+            android:value="26.1.0"/>
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="default_channel_id"/>
+        <activity
+            android:name=".home1.MainActivity" android:theme="@style/AppThemeM"
+            android:label="@string/app_name"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".business.BusinessHomeActivity" android:theme="@style/AppTheme"/>
+
+
+        <activity
+            android:name=".MainActivity" android:theme="@style/AppTheme"/>
+        <activity
+            android:name=".notification.MainActivity" android:theme="@style/AppTheme"
+            android:label="@string/app_name">
+            <!-- <intent-filter>
+                 <action android:name="android.intent.action.MAIN" />
+
+                 <category android:name="android.intent.category.LAUNCHER" />
+             </intent-filter>-->
+        </activity>
+
+
+        <activity
+            android:name=".chatapp.StartActivity"
+            android:windowSoftInputMode="stateAlwaysHidden">
+           <!-- <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>-->
+        </activity>
+
+
+        <activity
+            android:name=".chatapp.RegisterActivity"
+            android:parentActivityName=".chatapp.StartActivity"
+            android:windowSoftInputMode="stateAlwaysHidden" />
+        <activity android:name=".chatapp.MainActivity" />
+        <activity
+            android:name=".chatapp.LoginActivity"
+            android:parentActivityName=".chatapp.StartActivity"
+            android:windowSoftInputMode="stateAlwaysHidden" />
+        <activity android:name=".chatapp.MessageActivity" />
+        <activity
+            android:name=".chatapp.ResetPasswordActivity"
+            android:parentActivityName=".chatapp.LoginActivity"
+            android:windowSoftInputMode="stateAlwaysHidden" />
+
+        <service
+            android:name=".chatapp.Notifications.MyFirebaseIdService"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.google.firebase.INSTANCE_ID_EVENT" />
+            </intent-filter>
+        </service>
+        <service
+            android:name=".chatapp.Notifications.MyFirebaseMessaging"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+
+        <activity
+            android:name=".estimation.EstimationActivity" android:theme="@style/AppTheme">
+        </activity>
+
+        <activity
+            android:name=".country.DisplayCountryListlActivity" android:theme="@style/fullTransparent">
+        </activity>
+
+        <activity
+            android:name=".registration.ImagePickerActivity" android:theme="@style/AppTheme">
+        </activity>
+
+
+        <activity
+            android:name=".india.DisplayIndiaActivity" android:theme="@style/AppTheme">
+        </activity>
+        <activity
+            android:name=".login.NoAccessActivity"  android:theme="@style/AppTheme">
+        </activity>
+
+        <activity
+            android:name=".guest.GuestHomeActivity"  android:theme="@style/AppTheme">
+        </activity>
+        <activity
+            android:name=".guest.ProjectListActivity"  android:theme="@style/AppTheme">
+        </activity>
+
+        <activity
+            android:name=".business.ViewDetailsCatalogueActivity" android:theme="@style/AppTheme">
+        </activity>
+
+        <activity
+            android:name=".customer.CustomerHomeActivity" android:theme="@style/AppTheme" >
+        </activity>
+
+        <activity
+            android:name=".india.AddStateActivity" android:theme="@style/AppTheme">
+        </activity>
+        <activity
+            android:name=".login.LoginActivity_Single_Sign_in" android:theme="@style/fullTransparent">
+        </activity>
+
+        <activity
+            android:name=".india.UpdateStateCasesActivity">
+        </activity>
+        <activity
+            android:name=".registration.SignupActivity_SSO" android:theme="@style/AppTheme">
+        </activity>
+
+        <activity
+            android:name=".registration.Confirm" android:theme="@style/AppTheme">
+        </activity>
+        <activity
+            android:name=".estimation.DetailsConfirmActivity" android:theme="@style/AppTheme">
+        </activity>
+
+        <activity
+            android:name=".news.BreakingNewsWebViewActivity">
+        </activity>
+
+        <activity
+            android:name=".share.ShareAppActivity">
+        </activity>
+        <activity
+            android:name=".hospital.HospitalListActivity">
+        </activity>
+
+        <activity
+            android:name=".news.AddNewsArticleActivity">
+        </activity>
+
+        <activity
+            android:name=".news.NewsListActivity">
+        </activity>
+
+        <activity
+            android:name=".news.NewsDetailsActivity">
+        </activity>
+        <activity
+            android:name=".app.SplashScreen">
+        </activity>
+
+        <activity
+            android:name=".breakingnews.AddBreakingNewsActivity">
+        </activity>
+
+        <activity
+            android:name=".about.AboutActivity">
+        </activity>
+        <activity
+            android:name=".about.SymptomsActivity">
+        </activity>
+        <activity
+            android:name=".about.SafetyActivity">
+        </activity>
+
+        <activity
+            android:name=".about.MythActivity">
+        </activity>
+
+        <activity
+            android:name=".about.CompanyNewsAlertActivity">
+        </activity>
+
+        <activity
+            android:name=".yosofttech.AboutYoSoftTechActivity">
+        </activity>
+
+        <activity
+            android:name=".yosofttech.CareerActivity">
+        </activity>
+
+        <activity
+            android:name=".yosofttech.ContactUsActivity">
+        </activity>
+
+        <activity
+            android:name=".yosofttech.ProductsActivity">
+        </activity>
+
+        <activity
+            android:name=".news.HeadLineNewsActivity">
+        </activity>
+
+        <activity android:name=".subscription.MainActivity" >
+        </activity>
+
+        <activity android:name=".admin.NewsArticleListApprovalActivity" >
+        </activity>
+
+        <activity android:name=".admin.NewsPaperDetailsApprovalActivity" >
+        </activity>
+
+        <activity android:name=".common.Confirm" android:theme="@style/AppTheme">
+        </activity>
+
+        <activity android:name=".world.DisplayWorldCasesActivity" >
+        </activity>
+
+        <activity android:name=".world.AddCountryActivity" >
+        </activity>
+        <activity android:name=".world.UpdateWorldCasesActivity" >
+        </activity>
+        <activity android:name=".news.NewsArticleListActivity" >
+        </activity>
+        <activity android:name=".information.AddIWorldBreakingNewsActivity"
+            android:theme="@style/AppThemeN">
+        </activity>
+
+        <activity android:name=".world.AddWorldNewsActivity" >
+        </activity>
+        <activity android:name=".myprofile.Confirm" >
+        </activity>
+
+        <activity android:name=".home1.ShowFullImagesActivity" android:theme="@style/AppThemeN">
+        </activity>
+
+
+        <activity android:name=".news.WorldNewsListActivity" >
+        </activity>
+        <activity android:name=".admin.WorldNewsListApprovalActivity" >
+        </activity>
+        <activity android:name=".admin.WorldNewsDetailsApprovalActivity" >
+        </activity>
+
+        <activity android:name=".india.BulkUploadStateCasesActivity" >
+        </activity>
+
+        <activity android:name=".fingerprint.FingerprintActivity" >
+        </activity>
+
+        <activity android:name=".myprofile.DisplayMyProfileActivity" >
+        </activity>
+        <activity android:name=".myprofile.EditProfileActivity" >
+        </activity>
+
+        <activity android:name=".about.WebViewActivity" >
+        </activity>
+        <activity android:name=".news.DisplayNewsCenterActivity" >
+        </activity>
+
+        <!-- Start Project setup up and setting -->
+
+        <activity android:name=".setup.DisplayISetupAndProjectSettingActivity" >
+        </activity>
+        <activity android:name=".setup.SetupActivity" >
+        </activity>
+        <activity android:name=".tabs.NewsChannelTabsActivity" >
+        </activity>
+        <activity android:name=".news.NewsPaperListActivity" >
+        </activity>
+        <activity android:name=".news.AddNewsPaperActivity" >
+        </activity>
+
+        <activity android:name=".admin.NewsPaperApprovalListActivity" >
+        </activity>
+        <activity android:name=".admin.NewsPaperArticleDetailsApprovalActivity" >
+        </activity>
+        <activity android:name=".bookmark.BookMarkListActivity" >
+        </activity>
+
+        <activity android:name=".bookmark.BookMarkDetailsActivity" >
+        </activity>
+
+        <activity android:name=".link.LinkListActivity" >
+        </activity>
+
+        <activity android:name=".business.MyCatalogueListActivity" android:theme="@style/AppTheme">
+        </activity>
+        <activity android:name=".business.AddCatalogueActivity" android:theme="@style/AppTheme">
+        </activity>
+
+        <activity android:name=".business.DetailsCatalogueActivity" android:theme="@style/AppTheme">
+        </activity>
+
+
+
+        <activity android:name=".link.AddLinkActivity" >
+        </activity>
+        <activity android:name=".link.LinkDetailsActivity" >
+        </activity>
+
+
+
+
+
+        <!-- End Project setup up and setting -->
+
+        <!-- Firebase Notifications -->
+        <service android:name=".service.MyFirebaseMessagingService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+        <service android:name=".service.MyFirebaseInstanceIDService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.google.firebase.INSTANCE_ID_EVENT" />
+            </intent-filter>
+        </service>
+        <!-- ./Firebase Notifications -->
+
+        <meta-data
+            android:name="com.google.android.gms.version"
+            android:value="@integer/google_play_services_version" />
+
+        <!-- profile pics -->
+        <activity android:name=".imagepicker.ImagePickerActivity" />
+        <activity
+            android:name=".imagepicker.MainActivity"
+            android:label="@string/app_name"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme.NoActionBar">
+            <!--<intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>-->
+        </activity>
+
+        <!-- uCrop cropping activity -->
+        <activity
+            android:name="com.yalantis.ucrop.UCropActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme.NoActionBar" />
+
+        <!-- cache directory file provider paths -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+
+</manifest>

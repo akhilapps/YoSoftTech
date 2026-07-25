@@ -1,0 +1,20 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/menu_call"
+        android:title="View Profile"
+        android:icon="@mipmap/profle_s"
+        />
+    <item
+        android:id="@+id/link"
+        android:title="My Links"
+        android:enabled="true"
+        android:icon="@mipmap/link1"
+
+        />
+    <item
+        android:id="@+id/bookmark"
+        android:title="My Bookmark"
+        android:icon="@mipmap/bookmark1"
+         />
+
+</menu>
